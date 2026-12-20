@@ -315,6 +315,7 @@ fn plan_column(a: &Area, i: usize, sea: f32, top_limit: i32, partials: Partials,
             mat,
             water.is_finite().then(|| (water - top, water == sea)),
             generation >= 1 && top <= sea + 3.0,
+            generation >= 3 && a.above_snowline[i],
         ),
     }
 }
@@ -1187,8 +1188,8 @@ fn unique_dir(saves: &Path, name: &str) -> (PathBuf, String) {
 /// ravines, flooded caves, springs, sculk and the ores of each rock; 2 Vanilla Only's trees without
 /// fences, continents of mixed biomes for worlds that ask for them (`mc-native`'s
 /// `MIXED_GENERATION`), and the tree species of the tuner's own that a definition brings
-/// (`SPECIES_GENERATION`).
-pub const NEWEST_GENERATION: u32 = 2;
+/// (`SPECIES_GENERATION`); 3 bare rock above the snowline in the biome of the snow round it.
+pub const NEWEST_GENERATION: u32 = 3;
 
 /// Which partial blocks a world holds, whether trees and plants are planted, and the highest
 /// block allowed: how [`plan_tile`] plans.

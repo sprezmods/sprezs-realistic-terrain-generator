@@ -222,7 +222,7 @@ fn new_worlds() -> Vec<(String, i64, WorldDef)> {
 
 /// The worlds players have, by the file in `tests/golden/frozen/` that keeps the definition, and
 /// the seeds each is fingerprinted with.
-const FROZEN: [(&str, &[i64]); 13] = [
+const FROZEN: [(&str, &[i64]); 14] = [
     // New worlds of 1.0 (generation 1), as the mod writes them into a save
     // (`TerrainWorld.definition`): each terrain, and one with vanilla's structures (on seed 3 they
     // move the nearest of the world's own).
@@ -250,6 +250,10 @@ const FROZEN: [(&str, &[i64]); 13] = [
     ("gen2-one-biome", &[1907]),
     ("gen2-mixed", &[1907, 42]),
     ("gen2-mixed-one-continent", &[1907]),
+    // A new world of generation 3 that starts on the Himalayas, whose bare rock above the snowline
+    // has the biome of the snow round it. Seed 1 puts more of that rock in the chunks fingerprinted
+    // than 1907 does.
+    ("gen3-himalayas", &[1907, 1]),
 ];
 
 /// Where the fingerprints and the frozen definitions are kept.
