@@ -741,6 +741,7 @@ impl Gen {
                 c[1] = (1000 / 16) as u8;
             }
             a.climate = climate;
+            a.above_snowline = vec![false; n * n];
             a
         });
         // Each column's owner: the continent whose land is nearest.
@@ -1072,6 +1073,7 @@ impl Gen {
             mat: vec![5; n],
             soil: vec![2; n],
             climate,
+            above_snowline: vec![false; n],
             held: vec![0; n],
             stats: AreaStats {
                 ms: 0.0,

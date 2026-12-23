@@ -325,6 +325,9 @@ pub struct Area {
     pub soil: Vec<u8>,
     /// Two bytes per column: temperature + 64 (°C) and precipitation / 16 (mm/yr).
     pub climate: Vec<u8>,
+    /// Whether the column is above the snowline: colder than the snowline's temperature before
+    /// the surface rules' dither moves it, where snow covers most of the ground. False under water.
+    pub above_snowline: Vec<bool>,
     /// Diagnostics: how many blocks the column was raised only to hold neighbouring water in
     /// (0 if less than one; see `AreaStats::held_fraction`).
     pub held: Vec<u8>,
@@ -1204,13 +1207,15 @@ pub fn generate_area_strided(c: &Continent, s: &Settings, x0: i32, z0: i32, w: u
     let mut mat = vec![0u8; n];
     let mut soil = vec![0u8; n];
     let mut climate = vec![0u8; 2 * n];
+    let mut above_snowline = vec![false; n];
     top.par_chunks_mut(w)
         .zip(water.par_chunks_mut(w))
         .zip(mat.par_chunks_mut(w))
         .zip(soil.par_chunks_mut(w))
         .zip(climate.par_chunks_mut(2 * w))
+        .zip(above_snowline.par_chunks_mut(w))
         .enumerate()
-        .for_each(|(j, ((((t, wa), m), so), cl))| {
+        .for_each(|(j, (((((t, wa), m), so), cl), sn))| {
             for i in 0..w {
                 let col = finish(&ctx, &raw, mw, i + 1, j + 1, stride as f32);
                 t[i] = col.top;
@@ -1219,6 +1224,7 @@ pub fn generate_area_strided(c: &Continent, s: &Settings, x0: i32, z0: i32, w: u
                 so[i] = col.soil;
                 cl[2 * i] = (col.temp_c + 64.0).round().clamp(0.0, 255.0) as u8;
                 cl[2 * i + 1] = (col.precip / 16.0).round().clamp(0.0, 255.0) as u8;
+                sn[i] = col.above_snowline;
             }
         });
     let (mut held, mut lifted) = (0usize, 0usize);
@@ -1259,7 +1265,7 @@ pub fn generate_area_strided(c: &Continent, s: &Settings, x0: i32, z0: i32, w: u
         held_fraction: held as f32 / (n - wet).max(1) as f32,
         lifted_fraction: lifted as f32 / n.max(1) as f32,
     };
-    Area { x0, z0, w, h, stride, top, water, mat, soil, climate, held: held_mask, stats }
+    Area { x0, z0, w, h, stride, top, water, mat, soil, climate, above_snowline, held: held_mask, stats }
 }
 
 /// One finished column, as an [`Area`] keeps it.
@@ -1270,6 +1276,7 @@ struct Column {
     soil: u8,
     temp_c: f32,
     precip: f32,
+    above_snowline: bool,
 }
 
 /// A dry column as the surface rules read it: its slope and climate, plain and dithered, and
@@ -1382,7 +1389,7 @@ fn finish(ctx: &Ctx, raw: &[Raw], mw: usize, i: usize, j: usize, stride: f32) ->
     if let Some(level) = r.water_level() {
         let bed = r.h.floor();
         let mat = bed_material(r, level, bed, temp_c, speck);
-        return Column { top: bed, water: level, mat, soil: 2, temp_c, precip: p };
+        return Column { top: bed, water: level, mat, soil: 2, temp_c, precip: p, above_snowline: false };
     }
     let g = Ground::of(r, angle, temp_c, patch, speck);
     let mat = ground_material(ctx, &g);
@@ -1397,7 +1404,7 @@ fn finish(ctx: &Ctx, raw: &[Raw], mw: usize, i: usize, j: usize, stride: f32) ->
             top = top.max(l);
         }
     }
-    Column { top, water: f32::NAN, mat, soil, temp_c, precip: p }
+    Column { top, water: f32::NAN, mat, soil, temp_c, precip: p, above_snowline: temp_c < r.snowline }
 }
 
 /// What the bed under column `r`'s water is made of. `level` is the water's surface and `bed`

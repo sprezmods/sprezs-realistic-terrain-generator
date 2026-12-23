@@ -42,7 +42,8 @@ fn main() {
             }
             all += 1;
             let mat = material(a.mat[i]);
-            let b = biome_for(temp, precip, mat, wet.then(|| (water - a.top[i], water == sea)), false);
+            let b =
+                biome_for(temp, precip, mat, wet.then(|| (water - a.top[i], water == sea)), false, a.above_snowline[i]);
             *biomes.entry(b.trim_start_matches("minecraft:")).or_default() += 1;
             if !wet {
                 land += 1;

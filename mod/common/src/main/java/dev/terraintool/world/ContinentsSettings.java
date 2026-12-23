@@ -53,11 +53,12 @@ public record ContinentsSettings(Optional<Double> continentScale, Optional<Doubl
 	 * by the mod version it came in (1 since 0.26: beaches, caves' biomes, ravines, flooded caves,
 	 * springs, the deep dark's sculk; 2 since 1.0.1: Vanilla Only's trees without fences,
 	 * continents of mixed biomes for worlds that ask for them, and the tuner's own tree species
-	 * where its definition has them). A world of a newer one was made by a
+	 * where its definition has them; 3: bare rock above the snowline in the biome of the snow round
+	 * it, so the weather doesn't change across a peak). A world of a newer one was made by a
 	 * later version and isn't opened ({@link KeptDefinition}). The generator's own is
 	 * {@code NEWEST_GENERATION} in crates/mc-export, which GeneratorTest checks this against.
 	 */
-	public static final int GENERATION = 2;
+	public static final int GENERATION = 3;
 
 	/** Keeps its maps as unmodifiable copies (the maps within plants and animals as they are given). */
 	public ContinentsSettings {
