@@ -400,5 +400,341 @@
     "id": "kelp",
     "name": "Kelp (vanilla)",
     "block": "minecraft:kelp_plant"
+  },
+  {
+    "id": "moss_campion",
+    "name": "Moss campion",
+    "block": "terraintool:moss_campion",
+    "vanilla": "minecraft:moss_carpet"
+  },
+  {
+    "id": "tall_bluebell",
+    "name": "Tall bluebell",
+    "block": "terraintool:tall_bluebell",
+    "vanilla": "minecraft:cornflower"
+  },
+  {
+    "id": "fireweed",
+    "name": "Fireweed",
+    "block": "terraintool:fireweed",
+    "vanilla": "minecraft:lilac"
+  },
+  {
+    "id": "prickly_wild_rose",
+    "name": "Prickly wild rose",
+    "block": "terraintool:prickly_wild_rose",
+    "vanilla": "minecraft:bush"
+  },
+  {
+    "id": "squashberry",
+    "name": "Squashberry",
+    "block": "terraintool:squashberry",
+    "vanilla": "minecraft:bush"
+  },
+  {
+    "id": "interrupted_clubmoss",
+    "name": "Interrupted clubmoss",
+    "block": "terraintool:interrupted_clubmoss",
+    "vanilla": "minecraft:fern"
+  },
+  {
+    "id": "arctic_dock",
+    "name": "Arctic dock",
+    "block": "terraintool:arctic_dock",
+    "vanilla": "minecraft:fern"
+  },
+  {
+    "id": "pagoda_buckwheat",
+    "name": "Pagoda buckwheat",
+    "block": "terraintool:pagoda_buckwheat",
+    "vanilla": "minecraft:dead_bush"
+  },
+  {
+    "id": "burrobush",
+    "name": "Burrobush",
+    "block": "terraintool:burrobush",
+    "vanilla": "minecraft:dead_bush"
+  },
+  {
+    "id": "mojave_poppy",
+    "name": "Mojave poppy",
+    "block": "terraintool:mojave_poppy",
+    "vanilla": "minecraft:short_dry_grass"
+  },
+  {
+    "id": "chia",
+    "name": "Chia",
+    "block": "terraintool:chia",
+    "vanilla": "minecraft:short_dry_grass"
+  },
+  {
+    "id": "frost_mat",
+    "name": "Frost mat",
+    "block": "terraintool:frost_mat",
+    "vanilla": "minecraft:short_dry_grass"
+  },
+  {
+    "id": "panamint_mariposa_lily",
+    "name": "Panamint mariposa lily",
+    "block": "terraintool:panamint_mariposa_lily",
+    "vanilla": "minecraft:short_dry_grass"
+  },
+  {
+    "id": "mule_fat",
+    "name": "Mule fat",
+    "block": "terraintool:mule_fat",
+    "vanilla": "minecraft:bush"
+  },
+  {
+    "id": "yellow_water_lily",
+    "name": "Yellow water-lily",
+    "block": "terraintool:yellow_water_lily",
+    "vanilla": "minecraft:lily_pad"
+  },
+  {
+    "id": "spatterdock",
+    "name": "Spatterdock",
+    "block": "terraintool:spatterdock",
+    "vanilla": "minecraft:lily_pad"
+  },
+  {
+    "id": "woolly_cactus",
+    "name": "Woolly cactus",
+    "block": "terraintool:woolly_cactus",
+    "vanilla": "minecraft:bush"
+  },
+  {
+    "id": "peacock_spikemoss",
+    "name": "Peacock spikemoss",
+    "block": "terraintool:peacock_spikemoss",
+    "vanilla": "minecraft:moss_carpet"
+  },
+  {
+    "id": "white_beggarticks",
+    "name": "White beggarticks",
+    "block": "terraintool:white_beggarticks",
+    "vanilla": "minecraft:oxeye_daisy"
+  },
+  {
+    "id": "mexican_ruellia",
+    "name": "Mexican ruellia",
+    "block": "terraintool:mexican_ruellia",
+    "vanilla": "minecraft:cornflower"
+  },
+  {
+    "id": "orange_osmanthus",
+    "name": "Orange osmanthus",
+    "block": "terraintool:orange_osmanthus",
+    "vanilla": "minecraft:bush"
+  },
+  {
+    "id": "sweet_olive",
+    "name": "Sweet olive",
+    "block": "terraintool:sweet_olive",
+    "vanilla": "minecraft:bush"
+  },
+  {
+    "id": "giant_milkweed",
+    "name": "Giant milkweed",
+    "block": "terraintool:giant_milkweed",
+    "vanilla": "minecraft:dead_bush"
+  },
+  {
+    "id": "spiny_zilla",
+    "name": "Spiny zilla",
+    "block": "terraintool:spiny_zilla",
+    "vanilla": "minecraft:dead_bush"
+  },
+  {
+    "id": "blue_crystalwort",
+    "name": "Blue crystalwort",
+    "block": "terraintool:blue_crystalwort",
+    "vanilla": "minecraft:moss_carpet"
+  },
+  {
+    "id": "bladder_dock",
+    "name": "Bladder dock",
+    "block": "terraintool:bladder_dock",
+    "vanilla": "minecraft:short_dry_grass"
+  },
+  {
+    "id": "atractylis_aristata",
+    "name": "Atractylis aristata",
+    "block": "terraintool:atractylis_aristata",
+    "vanilla": "minecraft:dead_bush"
+  },
+  {
+    "id": "argel",
+    "name": "Argel",
+    "block": "terraintool:argel",
+    "vanilla": "minecraft:dead_bush"
+  },
+  {
+    "id": "desert_golden_daisy",
+    "name": "Desert golden daisy",
+    "block": "terraintool:desert_golden_daisy",
+    "vanilla": "minecraft:short_dry_grass"
+  },
+  {
+    "id": "yarrow",
+    "name": "Yarrow",
+    "block": "terraintool:yarrow",
+    "vanilla": "minecraft:oxeye_daisy"
+  },
+  {
+    "id": "common_dandelion",
+    "name": "Common dandelion",
+    "block": "terraintool:common_dandelion",
+    "vanilla": "minecraft:dandelion"
+  },
+  {
+    "id": "white_clover",
+    "name": "White clover",
+    "block": "terraintool:white_clover",
+    "vanilla": "minecraft:azure_bluet"
+  },
+  {
+    "id": "red_clover",
+    "name": "Red clover",
+    "block": "terraintool:red_clover",
+    "vanilla": "minecraft:azure_bluet"
+  },
+  {
+    "id": "perennial_cornflower",
+    "name": "Perennial cornflower",
+    "block": "terraintool:perennial_cornflower",
+    "vanilla": "minecraft:cornflower"
+  },
+  {
+    "id": "garlic_mustard",
+    "name": "Garlic mustard",
+    "block": "terraintool:garlic_mustard",
+    "vanilla": "minecraft:lily_of_the_valley"
+  },
+  {
+    "id": "ground_ivy",
+    "name": "Ground ivy",
+    "block": "terraintool:ground_ivy",
+    "vanilla": "minecraft:moss_carpet"
+  },
+  {
+    "id": "selfheal",
+    "name": "Selfheal",
+    "block": "terraintool:selfheal",
+    "vanilla": "minecraft:cornflower"
+  },
+  {
+    "id": "chicory",
+    "name": "Chicory",
+    "block": "terraintool:chicory",
+    "vanilla": "minecraft:cornflower"
+  },
+  {
+    "id": "common_milkweed",
+    "name": "Common milkweed",
+    "block": "terraintool:common_milkweed",
+    "vanilla": "minecraft:lilac"
+  },
+  {
+    "id": "yellow_and_white_monkeyflower",
+    "name": "Yellow and white monkeyflower",
+    "block": "terraintool:yellow_and_white_monkeyflower",
+    "vanilla": "minecraft:dandelion"
+  },
+  {
+    "id": "bread_and_cheese",
+    "name": "Bread and cheese",
+    "block": "terraintool:bread_and_cheese",
+    "vanilla": "minecraft:bush"
+  },
+  {
+    "id": "giant_sensitive_plant",
+    "name": "Giant sensitive plant",
+    "block": "terraintool:giant_sensitive_plant",
+    "vanilla": "minecraft:bush"
+  },
+  {
+    "id": "colorado_four_oclock",
+    "name": "Colorado four o'clock",
+    "block": "terraintool:colorado_four_oclock",
+    "vanilla": "minecraft:short_dry_grass"
+  },
+  {
+    "id": "narrowleaf_four_oclock",
+    "name": "Narrowleaf four o'clock",
+    "block": "terraintool:narrowleaf_four_oclock",
+    "vanilla": "minecraft:short_dry_grass"
+  },
+  {
+    "id": "slender_lobed_four_oclock",
+    "name": "Slender-lobed four o'clock",
+    "block": "terraintool:slender_lobed_four_oclock",
+    "vanilla": "minecraft:short_dry_grass"
+  },
+  {
+    "id": "viscid_four_oclock",
+    "name": "Viscid four o'clock",
+    "block": "terraintool:viscid_four_oclock",
+    "vanilla": "minecraft:short_dry_grass"
+  },
+  {
+    "id": "white_four_oclock",
+    "name": "White four o'clock",
+    "block": "terraintool:white_four_oclock",
+    "vanilla": "minecraft:short_dry_grass"
+  },
+  {
+    "id": "wild_four_oclock",
+    "name": "Wild four o'clock",
+    "block": "terraintool:wild_four_oclock",
+    "vanilla": "minecraft:cornflower"
+  },
+  {
+    "id": "white_adders_mouth",
+    "name": "White adder's mouth",
+    "block": "terraintool:white_adders_mouth",
+    "vanilla": "minecraft:lily_of_the_valley"
+  },
+  {
+    "id": "nits_and_lice",
+    "name": "Nits and lice",
+    "block": "terraintool:nits_and_lice",
+    "vanilla": "minecraft:dandelion"
+  },
+  {
+    "id": "purple_mouse_ears",
+    "name": "Purple mouse ears",
+    "block": "terraintool:purple_mouse_ears",
+    "vanilla": "minecraft:azure_bluet"
+  },
+  {
+    "id": "st_andrews_cross",
+    "name": "St. Andrew's Cross",
+    "block": "terraintool:st_andrews_cross",
+    "vanilla": "minecraft:dandelion"
+  },
+  {
+    "id": "northern_prickly_ash",
+    "name": "Northern prickly ash",
+    "block": "terraintool:northern_prickly_ash",
+    "vanilla": "minecraft:bush"
+  },
+  {
+    "id": "western_lily_of_the_valley",
+    "name": "Western Lily of the Valley",
+    "block": "terraintool:western_lily_of_the_valley",
+    "vanilla": "minecraft:lily_of_the_valley"
+  },
+  {
+    "id": "european_lily_of_the_valley",
+    "name": "European Lily of the Valley",
+    "block": "terraintool:european_lily_of_the_valley",
+    "vanilla": "minecraft:lily_of_the_valley"
+  },
+  {
+    "id": "red_seeded_dandelion",
+    "name": "Red-seeded dandelion",
+    "block": "terraintool:red_seeded_dandelion",
+    "vanilla": "minecraft:dandelion"
   }
 ]

@@ -107,6 +107,34 @@
       {
         "plant": "tall_dry_grass",
         "share": 0.1
+      },
+      {
+        "plant": "giant_milkweed",
+        "share": 0.006
+      },
+      {
+        "plant": "spiny_zilla",
+        "share": 0.006
+      },
+      {
+        "plant": "bladder_dock",
+        "share": 0.02
+      },
+      {
+        "plant": "atractylis_aristata",
+        "share": 0.001
+      },
+      {
+        "plant": "argel",
+        "share": 0.001
+      },
+      {
+        "plant": "desert_golden_daisy",
+        "share": 0.002
+      },
+      {
+        "plant": "bread_and_cheese",
+        "share": 0.006
       }
     ],
     "placement": {

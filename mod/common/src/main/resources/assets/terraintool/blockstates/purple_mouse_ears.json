@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/purple_mouse_ears"
+      },
+      {
+        "model": "terraintool:block/purple_mouse_ears",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/purple_mouse_ears",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/purple_mouse_ears",
+        "y": 270
+      }
+    ]
+  }
+}

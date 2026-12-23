@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/viscid_four_oclock"
+      },
+      {
+        "model": "terraintool:block/viscid_four_oclock",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/viscid_four_oclock",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/viscid_four_oclock",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/white_beggarticks"
+      },
+      {
+        "model": "terraintool:block/white_beggarticks",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/white_beggarticks",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/white_beggarticks",
+        "y": 270
+      }
+    ]
+  }
+}

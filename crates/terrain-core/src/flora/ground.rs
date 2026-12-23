@@ -200,6 +200,15 @@ pub const GROUND_MARGIN: i32 = 12;
 /// How far nearby water moistens the ground, in blocks.
 const WET_REACH: u32 = 10;
 
+/// How many of a biome's plants are weighed at each spot: the first this many of its list.
+const LIST_MAX: usize = 64;
+/// The same where every plant in the list is one of the first [`SHORT_LIST_PLANTS`]: the rest of
+/// a longer list grows nothing. Worlds were made so, and stay so.
+const SHORT_LIST_MAX: usize = 32;
+/// The built-in plants up to kelp, the ones there were when lists were cut at
+/// [`SHORT_LIST_MAX`]. No world from then names a later one, so naming one marks a longer list.
+const SHORT_LIST_PLANTS: usize = 72;
+
 /// How far a column's middle is from the clump of its cell of the clump grid (cells `every`
 /// blocks wide; half hold one, kept clear of the cell's edges by its radius and a block), or
 /// None when its cell has none.
@@ -289,8 +298,8 @@ pub fn ground_cover_within(
     let biomes: Vec<Biome> = c.region_biomes(s);
     let plants = builtin_plants();
     let by_id: HashMap<&str, usize> = plants.iter().enumerate().map(|(i, p)| (p.id.as_str(), i)).collect();
-    // Each biome's plants, and its largest share.
-    let lists: Vec<(Vec<Candidate>, f32)> = biomes
+    // Each biome's plants, its largest share, and how many of them are weighed.
+    let lists: Vec<(Vec<Candidate>, f32, usize)> = biomes
         .iter()
         .map(|b| {
             let list: Vec<Candidate> = b
@@ -329,10 +338,11 @@ pub fn ground_cover_within(
                 })
                 .collect();
             let most = list.iter().map(|c| c.share).fold(0.0, f32::max);
-            (list, most)
+            let long = list.iter().any(|c| c.plant >= SHORT_LIST_PLANTS);
+            (list, most, if long { LIST_MAX } else { SHORT_LIST_MAX })
         })
         .collect();
-    if lists.iter().all(|(l, _)| l.is_empty()) || biomes.iter().all(|b| b.ground.cover <= 0.0) {
+    if lists.iter().all(|(l, ..)| l.is_empty()) || biomes.iter().all(|b| b.ground.cover <= 0.0) {
         return out;
     }
 
@@ -416,7 +426,7 @@ pub fn ground_cover_within(
                 }
                 r -= wj;
             }
-            let (Some(b), Some((list, most))) = (biomes.get(k), lists.get(k)) else { continue };
+            let (Some(b), Some((list, most, weighed))) = (biomes.get(k), lists.get(k)) else { continue };
             if b.ground.cover <= 0.0 || list.is_empty() {
                 continue;
             }
@@ -511,10 +521,10 @@ pub fn ground_cover_within(
             // How well each plant suits this spot, in patches. First without the patches (no more
             // than 1 + patchiness times as many), so a spot left bare whatever they are is
             // passed over before they are worked out.
-            let mut fits = [0.0f32; 32];
+            let mut fits = [0.0f32; LIST_MAX];
             let mut bound = 0.0;
             let most_patch = 1.0 + b.ground.patchiness.abs();
-            for (n, cand) in list.iter().enumerate().take(32) {
+            for (n, cand) in list.iter().enumerate().take(*weighed) {
                 let p = &plants[cand.plant];
                 if p.clumps[0] > 0.0 {
                     continue;
@@ -558,9 +568,9 @@ pub fn ground_cover_within(
             if bound <= 0.0 || hash01(wx, wz, seed) >= b.ground.cover * (bound / most).min(1.0) {
                 continue;
             }
-            let mut weights = [0.0f32; 32];
+            let mut weights = [0.0f32; LIST_MAX];
             let mut total = 0.0;
-            for (n, cand) in list.iter().enumerate().take(32) {
+            for (n, cand) in list.iter().enumerate().take(*weighed) {
                 let fit = fits[n];
                 if fit <= 0.0 {
                     continue;
@@ -602,4 +612,30 @@ pub fn ground_cover_within(
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Lists are cut at 32 only where they name none but the plants there were then, so the
+    /// number of those must stay as it is: new plants go after kelp, never before it.
+    #[test]
+    fn plants_that_came_before_long_lists_keep_their_places() {
+        let plants = builtin_plants();
+        assert_eq!(plants[SHORT_LIST_PLANTS - 1].id, "kelp");
+        assert_eq!(plants[SHORT_LIST_PLANTS].id, "moss_campion");
+    }
+
+    /// Every plant a built-in continent names exists and is weighed, or it would never grow.
+    #[test]
+    fn every_plant_of_a_built_in_continent_can_grow() {
+        for built_in in crate::presets::builtin_biomes() {
+            let (id, b) = (built_in.id, built_in.biome);
+            let long = b.plants.iter().any(|p| {
+                builtin_plants().iter().position(|q| q.id == p.plant).expect("a plant there is") >= SHORT_LIST_PLANTS
+            });
+            assert!(b.plants.len() <= if long { LIST_MAX } else { SHORT_LIST_MAX }, "{id} names too many plants");
+        }
+    }
 }

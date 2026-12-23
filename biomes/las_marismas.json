@@ -121,6 +121,42 @@
       {
         "plant": "sea_beet",
         "share": 0.03
+      },
+      {
+        "plant": "yellow_water_lily",
+        "share": 0.006
+      },
+      {
+        "plant": "bladder_dock",
+        "share": 0.002
+      },
+      {
+        "plant": "yarrow",
+        "share": 0.006
+      },
+      {
+        "plant": "white_clover",
+        "share": 0.02
+      },
+      {
+        "plant": "red_clover",
+        "share": 0.02
+      },
+      {
+        "plant": "garlic_mustard",
+        "share": 0.006
+      },
+      {
+        "plant": "selfheal",
+        "share": 0.02
+      },
+      {
+        "plant": "chicory",
+        "share": 0.02
+      },
+      {
+        "plant": "red_seeded_dandelion",
+        "share": 0.006
       }
     ],
     "placement": {

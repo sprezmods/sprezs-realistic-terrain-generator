@@ -139,7 +139,43 @@
         "share": 0.06
       },
       { "plant": "sweet_berry_bush", "share": 0.015 },
-      { "plant": "kelp", "share": 0.2 }
+      { "plant": "kelp", "share": 0.2 },
+      {
+        "plant": "prickly_wild_rose",
+        "share": 0.02
+      },
+      {
+        "plant": "squashberry",
+        "share": 0.02
+      },
+      {
+        "plant": "arctic_dock",
+        "share": 0.006
+      },
+      {
+        "plant": "interrupted_clubmoss",
+        "share": 0.02
+      },
+      {
+        "plant": "fireweed",
+        "share": 0.02
+      },
+      {
+        "plant": "tall_bluebell",
+        "share": 0.02
+      },
+      {
+        "plant": "moss_campion",
+        "share": 0.02
+      },
+      {
+        "plant": "yarrow",
+        "share": 0.006
+      },
+      {
+        "plant": "selfheal",
+        "share": 0.002
+      }
     ],
     "placement": {
       "coast": 0,

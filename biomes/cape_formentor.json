@@ -139,6 +139,34 @@
       {
         "plant": "wild_wheat",
         "share": 0.004
+      },
+      {
+        "plant": "yarrow",
+        "share": 0.006
+      },
+      {
+        "plant": "white_clover",
+        "share": 0.02
+      },
+      {
+        "plant": "red_clover",
+        "share": 0.02
+      },
+      {
+        "plant": "garlic_mustard",
+        "share": 0.006
+      },
+      {
+        "plant": "selfheal",
+        "share": 0.006
+      },
+      {
+        "plant": "chicory",
+        "share": 0.02
+      },
+      {
+        "plant": "red_seeded_dandelion",
+        "share": 0.006
       }
     ],
     "placement": {

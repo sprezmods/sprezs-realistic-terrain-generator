@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/bladder_dock"
+      },
+      {
+        "model": "terraintool:block/bladder_dock",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/bladder_dock",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/bladder_dock",
+        "y": 270
+      }
+    ]
+  }
+}

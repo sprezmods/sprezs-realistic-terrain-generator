@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/argel"
+      },
+      {
+        "model": "terraintool:block/argel",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/argel",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/argel",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/prickly_wild_rose"
+      },
+      {
+        "model": "terraintool:block/prickly_wild_rose",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/prickly_wild_rose",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/prickly_wild_rose",
+        "y": 270
+      }
+    ]
+  }
+}

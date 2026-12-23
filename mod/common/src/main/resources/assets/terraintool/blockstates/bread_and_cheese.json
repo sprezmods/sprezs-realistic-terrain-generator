@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/bread_and_cheese"
+      },
+      {
+        "model": "terraintool:block/bread_and_cheese",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/bread_and_cheese",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/bread_and_cheese",
+        "y": 270
+      }
+    ]
+  }
+}

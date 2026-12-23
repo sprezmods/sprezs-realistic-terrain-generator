@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/yarrow"
+      },
+      {
+        "model": "terraintool:block/yarrow",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/yarrow",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/yarrow",
+        "y": 270
+      }
+    ]
+  }
+}

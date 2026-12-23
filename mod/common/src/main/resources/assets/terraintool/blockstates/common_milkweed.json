@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "half=lower": [
+      {
+        "model": "terraintool:block/common_milkweed_bottom"
+      },
+      {
+        "model": "terraintool:block/common_milkweed_bottom",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/common_milkweed_bottom",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/common_milkweed_bottom",
+        "y": 270
+      }
+    ],
+    "half=upper": [
+      {
+        "model": "terraintool:block/common_milkweed_top"
+      },
+      {
+        "model": "terraintool:block/common_milkweed_top",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/common_milkweed_top",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/common_milkweed_top",
+        "y": 270
+      }
+    ]
+  }
+}

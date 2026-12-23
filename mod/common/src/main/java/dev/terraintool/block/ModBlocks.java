@@ -22,6 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.LilyPadBlock;
+import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.LeafLitterBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.MultifaceBlock;
@@ -144,15 +145,13 @@ public final class ModBlocks {
 		GRASS_TINTED.put("tall_meadow_grass", tall("tall_meadow_grass", LowDoublePlantBlock::new, MapColor.PLANT));
 		tall("tall_golden_grass", LowDoublePlantBlock::new, MapColor.SAND);
 		tall("reeds", ReedsBlock::new, MapColor.PLANT);
-		Block lily = register("water_lily", LilyPadBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instabreak()
-				.sound(SoundType.LILY_PAD).noOcclusion().pushReaction(PushReaction.POPPED), PlaceOnWaterBlockItem::new);
-		PLANTS.put("water_lily", lily);
+		lily("water_lily");
 		// Desert plants, on sand and dry soil; the spiny ones prick what walks into them.
 		desert("prickly_pear", MapColor.PLANT, true, 14, 12);
 		desert("barrel_cactus", MapColor.PLANT, true, 10, 11);
 		desert("cholla", MapColor.TERRACOTTA_WHITE, true, 12, 14);
 		desert("brittlebush", MapColor.COLOR_YELLOW, false, 14, 10);
-		tall("ocotillo", DesertDoublePlantBlock::new, MapColor.PLANT);
+		tall("ocotillo", p -> new DesertDoublePlantBlock(p, true), MapColor.PLANT);
 		// Ferns and field flowers of our own, and plants of the woods, meadows and wetlands.
 		plant("lady_fern", MapColor.PLANT);
 		tall("ostrich_fern", LowDoublePlantBlock::new, MapColor.PLANT);
@@ -162,11 +161,7 @@ public final class ModBlocks {
 		plant("buttercups", MapColor.COLOR_YELLOW);
 		plant("wood_anemone", MapColor.SNOW);
 		plant("bush", MapColor.PLANT);
-		// A carpet: no random offset, or its edges would hang over the next block.
-		Block moss = register("moss", MossBlock::new, plantProperties(MapColor.COLOR_GREEN).sound(SoundType.MOSS_CARPET)
-				.offsetType(BlockBehaviour.OffsetType.NONE));
-		dev.terraintool.platform.Platform.get().flammable(moss, 60, 100);
-		PLANTS.put("moss", moss);
+		flat("moss", MapColor.COLOR_GREEN);
 		Block litter = register("leaf_litter", LeafLitterBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).replaceable()
 				.noCollision().sound(SoundType.LEAF_LITTER).pushReaction(PushReaction.POPPED));
 		dev.terraintool.platform.Platform.get().flammable(litter, 60, 100);
@@ -189,6 +184,64 @@ public final class ModBlocks {
 		// The floor of dry boreal forest and tundra.
 		plant("reindeer_lichen", MapColor.TERRACOTTA_WHITE);
 		plant("lingonberry", MapColor.PLANT);
+		// Wild flowers and shrubs of the continents' own floras, drawn by hand (art/). Those of dry or
+		// stony ground are desert plants, so they stand on sand and gravel.
+		desert("moss_campion", MapColor.COLOR_GREEN, false, 14, 8);
+		plant("tall_bluebell", MapColor.COLOR_BLUE);
+		tall("fireweed", DoublePlantBlock::new, MapColor.COLOR_PINK);
+		plant("prickly_wild_rose", MapColor.COLOR_PINK);
+		plant("squashberry", MapColor.COLOR_RED);
+		plant("interrupted_clubmoss", MapColor.COLOR_YELLOW);
+		tall("arctic_dock", DoublePlantBlock::new, MapColor.PLANT);
+		desert("pagoda_buckwheat", MapColor.COLOR_RED, false, 12, 14);
+		desert("burrobush", MapColor.TERRACOTTA_LIGHT_GREEN, false, 14, 10);
+		desert("mojave_poppy", MapColor.COLOR_YELLOW, false, 10, 15);
+		tall("chia", p -> new DesertDoublePlantBlock(p, false), MapColor.COLOR_PURPLE);
+		flat("frost_mat", MapColor.SNOW);
+		desert("panamint_mariposa_lily", MapColor.COLOR_MAGENTA, false, 10, 15);
+		tall("mule_fat", p -> new DesertDoublePlantBlock(p, false), MapColor.PLANT);
+		lily("yellow_water_lily");
+		lily("spatterdock");
+		desert("woolly_cactus", MapColor.SNOW, true, 14, 13);
+		flat("peacock_spikemoss", MapColor.COLOR_CYAN);
+		plant("white_beggarticks", MapColor.SNOW);
+		plant("mexican_ruellia", MapColor.COLOR_PURPLE);
+		plant("orange_osmanthus", MapColor.COLOR_ORANGE);
+		plant("sweet_olive", MapColor.PLANT);
+		tall("giant_milkweed", p -> new DesertDoublePlantBlock(p, false), MapColor.PLANT);
+		desert("spiny_zilla", MapColor.COLOR_PURPLE, true, 14, 12);
+		flat("blue_crystalwort", MapColor.COLOR_LIGHT_GREEN);
+		desert("bladder_dock", MapColor.COLOR_RED, false, 12, 16);
+		desert("atractylis_aristata", MapColor.COLOR_YELLOW, true, 14, 12);
+		desert("argel", MapColor.PLANT, false, 14, 13);
+		desert("desert_golden_daisy", MapColor.COLOR_YELLOW, false, 14, 11);
+		plant("yarrow", MapColor.SNOW);
+		plant("common_dandelion", MapColor.SNOW);
+		plant("white_clover", MapColor.SNOW);
+		plant("red_clover", MapColor.COLOR_PINK);
+		plant("perennial_cornflower", MapColor.COLOR_BLUE);
+		plant("garlic_mustard", MapColor.SNOW);
+		flat("ground_ivy", MapColor.COLOR_GREEN);
+		plant("selfheal", MapColor.COLOR_PURPLE);
+		tall("chicory", DoublePlantBlock::new, MapColor.COLOR_LIGHT_BLUE);
+		tall("common_milkweed", DoublePlantBlock::new, MapColor.COLOR_PINK);
+		plant("yellow_and_white_monkeyflower", MapColor.COLOR_YELLOW);
+		desert("bread_and_cheese", MapColor.COLOR_RED, false, 14, 16);
+		plant("giant_sensitive_plant", MapColor.COLOR_PINK);
+		desert("colorado_four_oclock", MapColor.COLOR_MAGENTA, false, 14, 7);
+		desert("narrowleaf_four_oclock", MapColor.PLANT, false, 12, 16);
+		desert("slender_lobed_four_oclock", MapColor.SNOW, false, 14, 11);
+		desert("viscid_four_oclock", MapColor.COLOR_PURPLE, false, 12, 14);
+		desert("white_four_oclock", MapColor.PLANT, false, 12, 16);
+		plant("wild_four_oclock", MapColor.COLOR_MAGENTA);
+		plant("white_adders_mouth", MapColor.PLANT);
+		plant("nits_and_lice", MapColor.COLOR_YELLOW);
+		plant("purple_mouse_ears", MapColor.COLOR_MAGENTA);
+		desert("st_andrews_cross", MapColor.COLOR_YELLOW, false, 14, 12);
+		tall("northern_prickly_ash", DoublePlantBlock::new, MapColor.PLANT);
+		plant("western_lily_of_the_valley", MapColor.SNOW);
+		plant("european_lily_of_the_valley", MapColor.SNOW);
+		plant("red_seeded_dandelion", MapColor.COLOR_YELLOW);
 		for (String species : SPECIES) {
 			sapling(species);
 		}
@@ -276,6 +329,22 @@ public final class ModBlocks {
 		Block block = register(name, p -> new DesertPlantBlock(p, spiny, width, height), plantProperties(color));
 		PLANTS.put(name, block);
 		return block;
+	}
+
+	/** Registers a plant lying flat on the ground ({@link MossBlock}), on soil or rock. */
+	private static void flat(String name, MapColor color) {
+		// A carpet: no random offset, or its edges would hang over the next block.
+		Block block = register(name, MossBlock::new, plantProperties(color).sound(SoundType.MOSS_CARPET)
+				.offsetType(BlockBehaviour.OffsetType.NONE));
+		dev.terraintool.platform.Platform.get().flammable(block, 60, 100);
+		PLANTS.put(name, block);
+	}
+
+	/** Registers a plant floating on water, as vanilla's lily pad does. */
+	private static void lily(String name) {
+		Block block = register(name, LilyPadBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).instabreak()
+				.sound(SoundType.LILY_PAD).noOcclusion().pushReaction(PushReaction.POPPED), PlaceOnWaterBlockItem::new);
+		PLANTS.put(name, block);
 	}
 
 	/** A plant two blocks tall. */

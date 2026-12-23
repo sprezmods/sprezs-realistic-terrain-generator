@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/orange_osmanthus"
+      },
+      {
+        "model": "terraintool:block/orange_osmanthus",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/orange_osmanthus",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/orange_osmanthus",
+        "y": 270
+      }
+    ]
+  }
+}

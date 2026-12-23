@@ -140,6 +140,30 @@
       {
         "plant": "wild_sugarcane",
         "share": 0.05
+      },
+      {
+        "plant": "peacock_spikemoss",
+        "share": 0.02
+      },
+      {
+        "plant": "sweet_olive",
+        "share": 0.02
+      },
+      {
+        "plant": "white_clover",
+        "share": 0.02
+      },
+      {
+        "plant": "red_clover",
+        "share": 0.006
+      },
+      {
+        "plant": "selfheal",
+        "share": 0.002
+      },
+      {
+        "plant": "red_seeded_dandelion",
+        "share": 0.006
       }
     ],
     "placement": {

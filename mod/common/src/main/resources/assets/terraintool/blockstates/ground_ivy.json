@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/ground_ivy"
+      },
+      {
+        "model": "terraintool:block/ground_ivy",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/ground_ivy",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/ground_ivy",
+        "y": 270
+      }
+    ]
+  }
+}

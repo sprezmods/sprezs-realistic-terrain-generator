@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/squashberry"
+      },
+      {
+        "model": "terraintool:block/squashberry",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/squashberry",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/squashberry",
+        "y": 270
+      }
+    ]
+  }
+}

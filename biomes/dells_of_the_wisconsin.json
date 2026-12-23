@@ -143,6 +143,54 @@
       {
         "plant": "pumpkin_vine",
         "share": 0.0015
+      },
+      {
+        "plant": "prickly_wild_rose",
+        "share": 0.006
+      },
+      {
+        "plant": "interrupted_clubmoss",
+        "share": 0.02
+      },
+      {
+        "plant": "fireweed",
+        "share": 0.02
+      },
+      {
+        "plant": "tall_bluebell",
+        "share": 0.006
+      },
+      {
+        "plant": "spatterdock",
+        "share": 0.006
+      },
+      {
+        "plant": "yarrow",
+        "share": 0.02
+      },
+      {
+        "plant": "selfheal",
+        "share": 0.02
+      },
+      {
+        "plant": "common_milkweed",
+        "share": 0.02
+      },
+      {
+        "plant": "white_four_oclock",
+        "share": 0.006
+      },
+      {
+        "plant": "wild_four_oclock",
+        "share": 0.02
+      },
+      {
+        "plant": "northern_prickly_ash",
+        "share": 0.02
+      },
+      {
+        "plant": "european_lily_of_the_valley",
+        "share": 0.02
       }
     ],
     "placement": {

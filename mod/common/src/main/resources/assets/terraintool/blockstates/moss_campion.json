@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/moss_campion_0"
+      },
+      {
+        "model": "terraintool:block/moss_campion_0",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/moss_campion_0",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/moss_campion_0",
+        "y": 270
+      },
+      {
+        "model": "terraintool:block/moss_campion_1"
+      },
+      {
+        "model": "terraintool:block/moss_campion_1",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/moss_campion_1",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/moss_campion_1",
+        "y": 270
+      }
+    ]
+  }
+}

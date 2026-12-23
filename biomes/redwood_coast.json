@@ -163,7 +163,39 @@
         "plant": "rushes",
         "share": 0.02
       },
-      { "plant": "kelp", "share": 0.2 }
+      { "plant": "kelp", "share": 0.2 },
+      {
+        "plant": "fireweed",
+        "share": 0.02
+      },
+      {
+        "plant": "mule_fat",
+        "share": 0.002
+      },
+      {
+        "plant": "yarrow",
+        "share": 0.02
+      },
+      {
+        "plant": "selfheal",
+        "share": 0.02
+      },
+      {
+        "plant": "yellow_and_white_monkeyflower",
+        "share": 0.006
+      },
+      {
+        "plant": "colorado_four_oclock",
+        "share": 0.006
+      },
+      {
+        "plant": "purple_mouse_ears",
+        "share": 0.02
+      },
+      {
+        "plant": "western_lily_of_the_valley",
+        "share": 0.02
+      }
     ],
     "placement": {
       "coast": 0,

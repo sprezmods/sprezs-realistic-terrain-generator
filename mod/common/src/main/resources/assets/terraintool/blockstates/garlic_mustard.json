@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/garlic_mustard"
+      },
+      {
+        "model": "terraintool:block/garlic_mustard",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/garlic_mustard",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/garlic_mustard",
+        "y": 270
+      }
+    ]
+  }
+}

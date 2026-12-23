@@ -136,6 +136,10 @@
       {
         "plant": "melon_vine",
         "share": 0.0015
+      },
+      {
+        "plant": "bread_and_cheese",
+        "share": 0.006
       }
     ],
     "placement": {

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/sweet_olive"
+      },
+      {
+        "model": "terraintool:block/sweet_olive",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/sweet_olive",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/sweet_olive",
+        "y": 270
+      }
+    ]
+  }
+}

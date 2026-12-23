@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/peacock_spikemoss"
+      },
+      {
+        "model": "terraintool:block/peacock_spikemoss",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/peacock_spikemoss",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/peacock_spikemoss",
+        "y": 270
+      }
+    ]
+  }
+}

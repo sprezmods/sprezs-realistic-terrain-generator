@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "half=lower": [
+      {
+        "model": "terraintool:block/chia_bottom"
+      },
+      {
+        "model": "terraintool:block/chia_bottom",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/chia_bottom",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/chia_bottom",
+        "y": 270
+      }
+    ],
+    "half=upper": [
+      {
+        "model": "terraintool:block/chia_top"
+      },
+      {
+        "model": "terraintool:block/chia_top",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/chia_top",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/chia_top",
+        "y": 270
+      }
+    ]
+  }
+}

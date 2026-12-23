@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/wild_four_oclock"
+      },
+      {
+        "model": "terraintool:block/wild_four_oclock",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/wild_four_oclock",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/wild_four_oclock",
+        "y": 270
+      }
+    ]
+  }
+}

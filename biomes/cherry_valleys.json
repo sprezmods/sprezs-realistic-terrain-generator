@@ -170,6 +170,54 @@
       {
         "plant": "wild_carrot",
         "share": 0.005
+      },
+      {
+        "plant": "prickly_wild_rose",
+        "share": 0.002
+      },
+      {
+        "plant": "fireweed",
+        "share": 0.02
+      },
+      {
+        "plant": "peacock_spikemoss",
+        "share": 0.006
+      },
+      {
+        "plant": "orange_osmanthus",
+        "share": 0.02
+      },
+      {
+        "plant": "sweet_olive",
+        "share": 0.02
+      },
+      {
+        "plant": "yarrow",
+        "share": 0.006
+      },
+      {
+        "plant": "white_clover",
+        "share": 0.02
+      },
+      {
+        "plant": "red_clover",
+        "share": 0.02
+      },
+      {
+        "plant": "selfheal",
+        "share": 0.02
+      },
+      {
+        "plant": "white_adders_mouth",
+        "share": 0.002
+      },
+      {
+        "plant": "western_lily_of_the_valley",
+        "share": 0.02
+      },
+      {
+        "plant": "red_seeded_dandelion",
+        "share": 0.02
       }
     ],
     "placement": {

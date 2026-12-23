@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/common_dandelion"
+      },
+      {
+        "model": "terraintool:block/common_dandelion",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/common_dandelion",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/common_dandelion",
+        "y": 270
+      }
+    ]
+  }
+}

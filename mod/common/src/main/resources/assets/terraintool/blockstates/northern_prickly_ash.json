@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "half=lower": [
+      {
+        "model": "terraintool:block/northern_prickly_ash_bottom"
+      },
+      {
+        "model": "terraintool:block/northern_prickly_ash_bottom",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/northern_prickly_ash_bottom",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/northern_prickly_ash_bottom",
+        "y": 270
+      }
+    ],
+    "half=upper": [
+      {
+        "model": "terraintool:block/northern_prickly_ash_top"
+      },
+      {
+        "model": "terraintool:block/northern_prickly_ash_top",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/northern_prickly_ash_top",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/northern_prickly_ash_top",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -107,6 +107,54 @@
       {
         "plant": "barrel_cactus",
         "share": 0.05
+      },
+      {
+        "plant": "pagoda_buckwheat",
+        "share": 0.006
+      },
+      {
+        "plant": "burrobush",
+        "share": 0.02
+      },
+      {
+        "plant": "mojave_poppy",
+        "share": 0.006
+      },
+      {
+        "plant": "chia",
+        "share": 0.02
+      },
+      {
+        "plant": "frost_mat",
+        "share": 0.006
+      },
+      {
+        "plant": "panamint_mariposa_lily",
+        "share": 0.001
+      },
+      {
+        "plant": "mule_fat",
+        "share": 0.002
+      },
+      {
+        "plant": "white_beggarticks",
+        "share": 0.006
+      },
+      {
+        "plant": "colorado_four_oclock",
+        "share": 0.006
+      },
+      {
+        "plant": "narrowleaf_four_oclock",
+        "share": 0.002
+      },
+      {
+        "plant": "slender_lobed_four_oclock",
+        "share": 0.002
+      },
+      {
+        "plant": "white_four_oclock",
+        "share": 0.002
       }
     ],
     "placement": {

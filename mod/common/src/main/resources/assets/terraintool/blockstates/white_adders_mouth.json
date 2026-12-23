@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/white_adders_mouth"
+      },
+      {
+        "model": "terraintool:block/white_adders_mouth",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/white_adders_mouth",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/white_adders_mouth",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/burrobush"
+      },
+      {
+        "model": "terraintool:block/burrobush",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/burrobush",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/burrobush",
+        "y": 270
+      }
+    ]
+  }
+}

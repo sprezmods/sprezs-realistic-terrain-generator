@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/selfheal"
+      },
+      {
+        "model": "terraintool:block/selfheal",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/selfheal",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/selfheal",
+        "y": 270
+      }
+    ]
+  }
+}

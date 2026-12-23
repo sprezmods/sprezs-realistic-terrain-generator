@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "half=lower": [
+      {
+        "model": "terraintool:block/fireweed_bottom"
+      },
+      {
+        "model": "terraintool:block/fireweed_bottom",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/fireweed_bottom",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/fireweed_bottom",
+        "y": 270
+      }
+    ],
+    "half=upper": [
+      {
+        "model": "terraintool:block/fireweed_top"
+      },
+      {
+        "model": "terraintool:block/fireweed_top",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/fireweed_top",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/fireweed_top",
+        "y": 270
+      }
+    ]
+  }
+}

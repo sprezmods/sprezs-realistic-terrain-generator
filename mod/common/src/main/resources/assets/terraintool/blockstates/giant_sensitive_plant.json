@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/giant_sensitive_plant"
+      },
+      {
+        "model": "terraintool:block/giant_sensitive_plant",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/giant_sensitive_plant",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/giant_sensitive_plant",
+        "y": 270
+      }
+    ]
+  }
+}

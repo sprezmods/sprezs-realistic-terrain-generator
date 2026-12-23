@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/tall_bluebell"
+      },
+      {
+        "model": "terraintool:block/tall_bluebell",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/tall_bluebell",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/tall_bluebell",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/perennial_cornflower"
+      },
+      {
+        "model": "terraintool:block/perennial_cornflower",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/perennial_cornflower",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/perennial_cornflower",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -162,6 +162,22 @@
       {
         "plant": "wild_sugarcane",
         "share": 0.05
+      },
+      {
+        "plant": "spatterdock",
+        "share": 0.06
+      },
+      {
+        "plant": "white_beggarticks",
+        "share": 0.02
+      },
+      {
+        "plant": "bread_and_cheese",
+        "share": 0.006
+      },
+      {
+        "plant": "st_andrews_cross",
+        "share": 0.02
       }
     ],
     "placement": {

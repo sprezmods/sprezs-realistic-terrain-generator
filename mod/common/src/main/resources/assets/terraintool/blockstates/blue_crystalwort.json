@@ -1,0 +1,51 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/blue_crystalwort_0"
+      },
+      {
+        "model": "terraintool:block/blue_crystalwort_0",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/blue_crystalwort_0",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/blue_crystalwort_0",
+        "y": 270
+      },
+      {
+        "model": "terraintool:block/blue_crystalwort_1"
+      },
+      {
+        "model": "terraintool:block/blue_crystalwort_1",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/blue_crystalwort_1",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/blue_crystalwort_1",
+        "y": 270
+      },
+      {
+        "model": "terraintool:block/blue_crystalwort_2"
+      },
+      {
+        "model": "terraintool:block/blue_crystalwort_2",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/blue_crystalwort_2",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/blue_crystalwort_2",
+        "y": 270
+      }
+    ]
+  }
+}

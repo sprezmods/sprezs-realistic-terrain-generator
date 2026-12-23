@@ -689,10 +689,13 @@ for (const f of LEGACY_FOLIAGE) {
 // for low shrubs), cross (two), low_tall (a tuft a block and a half tall, drawn whole by the
 // lower of two blocks in one of three heights, _0 to _2, so a field of it varies and you see
 // over it), tall_cross (two blocks: _bottom and _top textures), lily (a floating pad and a
-// flower), gourd (a mound of vine leaves round a small block of the vanilla `fruit`'s own
+// flower), upright_lily (a flower among leaves standing out of the water), gourd (a mound of vine leaves round a small block of the vanilla `fruit`'s own
 // texture). `tinted` plants take the biome's grass colour; their `heads` (seed heads) are a
 // second, untinted texture on the same planes. `food`: what it drops, [item, least, most]
-// (and `extra`: [item, chance]), unless cut with shears, when it drops itself.
+// (and `extra`: [item, chance]), unless cut with shears, when it drops itself. `versions`: how
+// many drawings it has (_0, _1...; a tall_cross's _0_bottom, _0_top...), the game picking one for
+// each plant; `topless`: a tall_cross's versions one block high, with no _top. `planes`: the turns
+// of a tall_cross's planes, three unless given.
 const PLANTS = [
   { name: 'heather', title: 'Heather', kind: 'mound' },
   { name: 'cotton_grass', title: 'Cotton Grass', kind: 'tuft' },
@@ -743,6 +746,63 @@ const PLANTS = [
   // The floor of dry boreal forest and tundra.
   { name: 'reindeer_lichen', title: 'Reindeer Lichen', kind: 'mound' },
   { name: 'lingonberry', title: 'Lingonberry', kind: 'mound', food: ['minecraft:sweet_berries', 1, 3] },
+  // Wild flowers and shrubs of the continents' own floras, their textures drawn by hand (art/).
+  { name: 'moss_campion', title: 'Moss Campion', kind: 'mound', versions: 2 },
+  { name: 'tall_bluebell', title: 'Tall Bluebell', kind: 'cross' },
+  { name: 'fireweed', title: 'Fireweed', kind: 'tall_cross', planes: [45, 135] },
+  { name: 'prickly_wild_rose', title: 'Prickly Wild Rose', kind: 'cross' },
+  { name: 'squashberry', title: 'Squashberry', kind: 'mound' },
+  { name: 'interrupted_clubmoss', title: 'Interrupted Clubmoss', kind: 'cross', versions: 2 },
+  { name: 'arctic_dock', title: 'Arctic Dock', kind: 'tall_cross', versions: 2, topless: [0], planes: [45, 135] },
+  { name: 'pagoda_buckwheat', title: 'Pagoda Buckwheat', kind: 'cross', versions: 2 },
+  { name: 'burrobush', title: 'Burrobush', kind: 'mound' },
+  { name: 'mojave_poppy', title: 'Mojave Poppy', kind: 'cross' },
+  { name: 'chia', title: 'Chia', kind: 'tall_cross', planes: [45, 135] },
+  { name: 'frost_mat', title: 'Frost Mat', kind: 'flat' },
+  { name: 'panamint_mariposa_lily', title: 'Panamint Mariposa Lily', kind: 'cross' },
+  { name: 'mule_fat', title: 'Mule Fat', kind: 'tall_cross', planes: [45, 135] },
+  { name: 'yellow_water_lily', title: 'Yellow Water-Lily', kind: 'lily' },
+  { name: 'spatterdock', title: 'Spatterdock', kind: 'upright_lily' },
+  { name: 'woolly_cactus', title: 'Woolly Cactus', kind: 'cross', versions: 2 },
+  { name: 'peacock_spikemoss', title: 'Peacock Spikemoss', kind: 'flat' },
+  { name: 'white_beggarticks', title: 'White Beggarticks', kind: 'cross' },
+  { name: 'mexican_ruellia', title: 'Mexican Ruellia', kind: 'cross', versions: 2 },
+  { name: 'orange_osmanthus', title: 'Orange Osmanthus', kind: 'cross' },
+  { name: 'sweet_olive', title: 'Sweet Olive', kind: 'cross' },
+  { name: 'giant_milkweed', title: 'Giant Milkweed', kind: 'tall_cross', versions: 2, planes: [45, 135] },
+  { name: 'spiny_zilla', title: 'Spiny Zilla', kind: 'mound' },
+  { name: 'blue_crystalwort', title: 'Blue Crystalwort', kind: 'flat', versions: 3 },
+  { name: 'bladder_dock', title: 'Bladder Dock', kind: 'cross' },
+  { name: 'atractylis_aristata', title: 'Atractylis aristata', kind: 'mound' },
+  { name: 'argel', title: 'Argel', kind: 'cross' },
+  { name: 'desert_golden_daisy', title: 'Desert Golden Daisy', kind: 'mound' },
+  { name: 'yarrow', title: 'Yarrow', kind: 'cross' },
+  { name: 'common_dandelion', title: 'Common Dandelion', kind: 'cross' },
+  { name: 'white_clover', title: 'White Clover', kind: 'cross' },
+  { name: 'red_clover', title: 'Red Clover', kind: 'cross' },
+  { name: 'perennial_cornflower', title: 'Perennial Cornflower', kind: 'cross' },
+  { name: 'garlic_mustard', title: 'Garlic Mustard', kind: 'cross' },
+  { name: 'ground_ivy', title: 'Ground Ivy', kind: 'flat' },
+  { name: 'selfheal', title: 'Selfheal', kind: 'cross' },
+  { name: 'chicory', title: 'Chicory', kind: 'tall_cross', planes: [45, 135] },
+  { name: 'common_milkweed', title: 'Common Milkweed', kind: 'tall_cross', planes: [45, 135] },
+  { name: 'yellow_and_white_monkeyflower', title: 'Yellow and White Monkeyflower', kind: 'cross' },
+  { name: 'bread_and_cheese', title: 'Bread and Cheese', kind: 'cross' },
+  { name: 'giant_sensitive_plant', title: 'Giant Sensitive Plant', kind: 'cross' },
+  { name: 'colorado_four_oclock', title: "Colorado Four O'Clock", kind: 'mound' },
+  { name: 'narrowleaf_four_oclock', title: "Narrowleaf Four O'Clock", kind: 'cross' },
+  { name: 'slender_lobed_four_oclock', title: "Slender-Lobed Four O'Clock", kind: 'mound' },
+  { name: 'viscid_four_oclock', title: "Viscid Four O'Clock", kind: 'cross' },
+  { name: 'white_four_oclock', title: "White Four O'Clock", kind: 'cross' },
+  { name: 'wild_four_oclock', title: "Wild Four O'Clock", kind: 'cross' },
+  { name: 'white_adders_mouth', title: "White Adder's Mouth", kind: 'cross' },
+  { name: 'nits_and_lice', title: 'Nits and Lice', kind: 'cross' },
+  { name: 'purple_mouse_ears', title: 'Purple Mouse Ears', kind: 'cross' },
+  { name: 'st_andrews_cross', title: "St. Andrew's Cross", kind: 'cross' },
+  { name: 'northern_prickly_ash', title: 'Northern Prickly Ash', kind: 'tall_cross', planes: [45, 135] },
+  { name: 'western_lily_of_the_valley', title: 'Western Lily of the Valley', kind: 'cross' },
+  { name: 'european_lily_of_the_valley', title: 'European Lily of the Valley', kind: 'cross' },
+  { name: 'red_seeded_dandelion', title: 'Red-Seeded Dandelion', kind: 'cross', versions: 2 },
 ];
 const GRASS_ITEM_TINT = -7226023; // 0xFF91BD59, plains grass
 const P = [8, 8, 8];
@@ -784,14 +844,22 @@ for (const p of PLANTS) {
     variants = { 'half=lower': whole.flatMap(turns), 'half=upper': { model: model(`${p.name}_upper`, [], { particle: tex('_1') }) } };
     itemTexture = tex('_icon');
   } else if (p.kind === 'tall_cross') {
-    const half = (h) => model(`${p.name}_${h}`, bladePlanes([40, 130, 85], '#blades', false), { blades: tex(`_${h}`), particle: tex(`_${h}`) });
-    variants = { 'half=lower': turns(half('bottom')), 'half=upper': turns(half('top')) };
-    itemTexture = tex('_top');
+    const versions = p.versions ? Array.from({ length: p.versions }, (_, v) => `_${v}`) : [''];
+    const half = (h) => versions.map((v, i) => (h === 'top' && p.topless?.includes(i)
+      ? model(`${p.name}${v}_top`, [], { particle: tex(`${v}_bottom`) })
+      : model(`${p.name}${v}_${h}`, bladePlanes(p.planes ?? [40, 130, 85], '#blades', false), { blades: tex(`${v}_${h}`), particle: tex(`${v}_${h}`) })));
+    variants = { 'half=lower': half('bottom').flatMap(turns), 'half=upper': half('top').flatMap(turns) };
+    itemTexture = tex(p.topless?.includes(0) ? '_0_bottom' : `${versions[0]}_top`);
   } else if (p.kind === 'lily') {
     const pad = { from: [0, 0.25, 0], to: [16, 0.25, 16], faces: { up: { uv: [0, 0, 16, 16], texture: '#pad' }, down: { uv: [0, 16, 16, 0], texture: '#pad' } } };
     const flower = [45, 135].map((y) => plane(10, [8, 5.25, 8], [0, y, 0], { texture: '#flower', tint: false }));
     variants = { '': turns(model(p.name, [pad, ...flower], { pad: tex('_pad'), flower: tex('_flower'), particle: tex('_pad') })) };
     itemTexture = tex('_pad');
+  } else if (p.kind === 'upright_lily') {
+    const leaves = bladePlanes([15, 75, 135], '#leaves', false);
+    const flower = [45, 135].map((y) => plane(16, [8, 8, 8], [0, y, 0], { texture: '#flower', tint: false }));
+    variants = { '': turns(model(p.name, [...leaves, ...flower], { leaves: tex('_leaves'), flower: tex('_flower'), particle: tex('_leaves') })) };
+    itemTexture = tex('_leaves');
   } else {
     if (p.kind === 'barrel') {
       variants = { '': turns(model(p.name, PLANT_SHAPES.barrel(), { side: tex('_side'), top: tex('_top'), particle: tex('_side') })) };
@@ -799,6 +867,10 @@ for (const p of PLANTS) {
     } else if (p.kind === 'gourd') {
       const fruit = { fruit_side: `minecraft:block/${p.fruit}_side`, fruit_top: `minecraft:block/${p.fruit}_top` };
       variants = { '': turns(model(p.name, PLANT_SHAPES.gourd(), { blades: tex(), particle: tex(), ...fruit })) };
+    } else if (p.versions) {
+      const each = Array.from({ length: p.versions }, (_, v) => model(`${p.name}_${v}`, PLANT_SHAPES[p.kind]('#blades', false), { blades: tex(`_${v}`), particle: tex(`_${v}`) }));
+      variants = { '': each.flatMap(turns) };
+      itemTexture = tex('_0');
     } else {
       const els = PLANT_SHAPES[p.kind]('#blades', !!p.tinted, p.heads && '#heads');
       variants = { '': turns(model(p.name, els, { blades: tex(), particle: tex(), ...(p.heads ? { heads: tex('_heads') } : {}) })) };
@@ -846,7 +918,7 @@ for (const p of PLANTS) {
     pools,
     random_sequence: `${NS}:blocks/${p.name}`,
   });
-  if (p.kind !== 'lily') for (const tag of ['replaceable', 'replaceable_by_trees']) (tags[tag] ??= []).push(p.name);
+  if (!p.kind.endsWith('lily')) for (const tag of ['replaceable', 'replaceable_by_trees']) (tags[tag] ??= []).push(p.name);
   lang[`block.${NS}.${p.name}`] = p.title;
 }
 

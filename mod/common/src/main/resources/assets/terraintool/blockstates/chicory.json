@@ -1,0 +1,38 @@
+{
+  "variants": {
+    "half=lower": [
+      {
+        "model": "terraintool:block/chicory_bottom"
+      },
+      {
+        "model": "terraintool:block/chicory_bottom",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/chicory_bottom",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/chicory_bottom",
+        "y": 270
+      }
+    ],
+    "half=upper": [
+      {
+        "model": "terraintool:block/chicory_top"
+      },
+      {
+        "model": "terraintool:block/chicory_top",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/chicory_top",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/chicory_top",
+        "y": 270
+      }
+    ]
+  }
+}

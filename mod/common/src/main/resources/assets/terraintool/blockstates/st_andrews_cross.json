@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/st_andrews_cross"
+      },
+      {
+        "model": "terraintool:block/st_andrews_cross",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/st_andrews_cross",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/st_andrews_cross",
+        "y": 270
+      }
+    ]
+  }
+}

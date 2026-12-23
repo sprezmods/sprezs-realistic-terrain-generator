@@ -144,7 +144,43 @@
         "plant": "sea_beet",
         "share": 0.03
       },
-      { "plant": "kelp", "share": 0.2 }
+      { "plant": "kelp", "share": 0.2 },
+      {
+        "plant": "fireweed",
+        "share": 0.006
+      },
+      {
+        "plant": "chia",
+        "share": 0.02
+      },
+      {
+        "plant": "mule_fat",
+        "share": 0.006
+      },
+      {
+        "plant": "white_beggarticks",
+        "share": 0.006
+      },
+      {
+        "plant": "yarrow",
+        "share": 0.02
+      },
+      {
+        "plant": "selfheal",
+        "share": 0.02
+      },
+      {
+        "plant": "colorado_four_oclock",
+        "share": 0.006
+      },
+      {
+        "plant": "purple_mouse_ears",
+        "share": 0.006
+      },
+      {
+        "plant": "western_lily_of_the_valley",
+        "share": 0.006
+      }
     ],
     "placement": {
       "coast": 0,

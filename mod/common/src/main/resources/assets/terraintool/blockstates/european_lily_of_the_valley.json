@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/european_lily_of_the_valley"
+      },
+      {
+        "model": "terraintool:block/european_lily_of_the_valley",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/european_lily_of_the_valley",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/european_lily_of_the_valley",
+        "y": 270
+      }
+    ]
+  }
+}

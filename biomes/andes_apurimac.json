@@ -127,6 +127,30 @@
       {
         "plant": "wild_potato",
         "share": 0.02
+      },
+      {
+        "plant": "mule_fat",
+        "share": 0.006
+      },
+      {
+        "plant": "woolly_cactus",
+        "share": 0.02
+      },
+      {
+        "plant": "white_beggarticks",
+        "share": 0.006
+      },
+      {
+        "plant": "mexican_ruellia",
+        "share": 0.02
+      },
+      {
+        "plant": "giant_sensitive_plant",
+        "share": 0.02
+      },
+      {
+        "plant": "viscid_four_oclock",
+        "share": 0.006
       }
     ],
     "placement": {

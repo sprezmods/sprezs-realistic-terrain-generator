@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/mojave_poppy"
+      },
+      {
+        "model": "terraintool:block/mojave_poppy",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/mojave_poppy",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/mojave_poppy",
+        "y": 270
+      }
+    ]
+  }
+}

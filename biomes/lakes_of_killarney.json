@@ -148,7 +148,55 @@
         "plant": "sea_beet",
         "share": 0.03
       },
-      { "plant": "kelp", "share": 0.2 }
+      { "plant": "kelp", "share": 0.2 },
+      {
+        "plant": "fireweed",
+        "share": 0.02
+      },
+      {
+        "plant": "yellow_water_lily",
+        "share": 0.06
+      },
+      {
+        "plant": "yarrow",
+        "share": 0.02
+      },
+      {
+        "plant": "white_clover",
+        "share": 0.02
+      },
+      {
+        "plant": "red_clover",
+        "share": 0.02
+      },
+      {
+        "plant": "perennial_cornflower",
+        "share": 0.02
+      },
+      {
+        "plant": "garlic_mustard",
+        "share": 0.02
+      },
+      {
+        "plant": "ground_ivy",
+        "share": 0.02
+      },
+      {
+        "plant": "selfheal",
+        "share": 0.02
+      },
+      {
+        "plant": "chicory",
+        "share": 0.006
+      },
+      {
+        "plant": "red_seeded_dandelion",
+        "share": 0.006
+      },
+      {
+        "plant": "common_dandelion",
+        "share": 0.012
+      }
     ],
     "placement": {
       "coast": 0,

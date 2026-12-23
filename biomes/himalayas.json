@@ -136,6 +136,30 @@
       {
         "plant": "sedge",
         "share": 0.06
+      },
+      {
+        "plant": "fireweed",
+        "share": 0.002
+      },
+      {
+        "plant": "peacock_spikemoss",
+        "share": 0.001
+      },
+      {
+        "plant": "white_clover",
+        "share": 0.006
+      },
+      {
+        "plant": "red_clover",
+        "share": 0.006
+      },
+      {
+        "plant": "selfheal",
+        "share": 0.006
+      },
+      {
+        "plant": "white_adders_mouth",
+        "share": 0.002
       }
     ],
     "placement": {

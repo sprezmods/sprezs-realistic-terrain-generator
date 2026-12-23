@@ -151,6 +151,38 @@
       {
         "plant": "wild_wheat",
         "share": 0.004
+      },
+      {
+        "plant": "interrupted_clubmoss",
+        "share": 0.002
+      },
+      {
+        "plant": "fireweed",
+        "share": 0.006
+      },
+      {
+        "plant": "yellow_water_lily",
+        "share": 0.06
+      },
+      {
+        "plant": "yarrow",
+        "share": 0.02
+      },
+      {
+        "plant": "selfheal",
+        "share": 0.02
+      },
+      {
+        "plant": "european_lily_of_the_valley",
+        "share": 0.006
+      },
+      {
+        "plant": "red_seeded_dandelion",
+        "share": 0.02
+      },
+      {
+        "plant": "common_dandelion",
+        "share": 0.012
       }
     ],
     "placement": {

@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/mexican_ruellia_0"
+      },
+      {
+        "model": "terraintool:block/mexican_ruellia_0",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/mexican_ruellia_0",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/mexican_ruellia_0",
+        "y": 270
+      },
+      {
+        "model": "terraintool:block/mexican_ruellia_1"
+      },
+      {
+        "model": "terraintool:block/mexican_ruellia_1",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/mexican_ruellia_1",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/mexican_ruellia_1",
+        "y": 270
+      }
+    ]
+  }
+}

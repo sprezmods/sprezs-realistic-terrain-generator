@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "half=lower": [
+      {
+        "model": "terraintool:block/giant_milkweed_0_bottom"
+      },
+      {
+        "model": "terraintool:block/giant_milkweed_0_bottom",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/giant_milkweed_0_bottom",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/giant_milkweed_0_bottom",
+        "y": 270
+      },
+      {
+        "model": "terraintool:block/giant_milkweed_1_bottom"
+      },
+      {
+        "model": "terraintool:block/giant_milkweed_1_bottom",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/giant_milkweed_1_bottom",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/giant_milkweed_1_bottom",
+        "y": 270
+      }
+    ],
+    "half=upper": [
+      {
+        "model": "terraintool:block/giant_milkweed_0_top"
+      },
+      {
+        "model": "terraintool:block/giant_milkweed_0_top",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/giant_milkweed_0_top",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/giant_milkweed_0_top",
+        "y": 270
+      },
+      {
+        "model": "terraintool:block/giant_milkweed_1_top"
+      },
+      {
+        "model": "terraintool:block/giant_milkweed_1_top",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/giant_milkweed_1_top",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/giant_milkweed_1_top",
+        "y": 270
+      }
+    ]
+  }
+}

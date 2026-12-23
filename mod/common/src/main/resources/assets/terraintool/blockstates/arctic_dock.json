@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "half=lower": [
+      {
+        "model": "terraintool:block/arctic_dock_0_bottom"
+      },
+      {
+        "model": "terraintool:block/arctic_dock_0_bottom",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/arctic_dock_0_bottom",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/arctic_dock_0_bottom",
+        "y": 270
+      },
+      {
+        "model": "terraintool:block/arctic_dock_1_bottom"
+      },
+      {
+        "model": "terraintool:block/arctic_dock_1_bottom",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/arctic_dock_1_bottom",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/arctic_dock_1_bottom",
+        "y": 270
+      }
+    ],
+    "half=upper": [
+      {
+        "model": "terraintool:block/arctic_dock_0_top"
+      },
+      {
+        "model": "terraintool:block/arctic_dock_0_top",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/arctic_dock_0_top",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/arctic_dock_0_top",
+        "y": 270
+      },
+      {
+        "model": "terraintool:block/arctic_dock_1_top"
+      },
+      {
+        "model": "terraintool:block/arctic_dock_1_top",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/arctic_dock_1_top",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/arctic_dock_1_top",
+        "y": 270
+      }
+    ]
+  }
+}

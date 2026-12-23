@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/spatterdock"
+      },
+      {
+        "model": "terraintool:block/spatterdock",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/spatterdock",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/spatterdock",
+        "y": 270
+      }
+    ]
+  }
+}

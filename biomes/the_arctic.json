@@ -114,6 +114,22 @@
       {
         "plant": "lingonberry",
         "share": 0.04
+      },
+      {
+        "plant": "interrupted_clubmoss",
+        "share": 0.02
+      },
+      {
+        "plant": "fireweed",
+        "share": 0.006
+      },
+      {
+        "plant": "moss_campion",
+        "share": 0.02
+      },
+      {
+        "plant": "yarrow",
+        "share": 0.006
       }
     ],
     "placement": {

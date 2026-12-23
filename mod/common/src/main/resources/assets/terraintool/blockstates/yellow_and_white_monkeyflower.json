@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/yellow_and_white_monkeyflower"
+      },
+      {
+        "model": "terraintool:block/yellow_and_white_monkeyflower",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/yellow_and_white_monkeyflower",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/yellow_and_white_monkeyflower",
+        "y": 270
+      }
+    ]
+  }
+}

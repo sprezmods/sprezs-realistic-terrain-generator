@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/atractylis_aristata"
+      },
+      {
+        "model": "terraintool:block/atractylis_aristata",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/atractylis_aristata",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/atractylis_aristata",
+        "y": 270
+      }
+    ]
+  }
+}

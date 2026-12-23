@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/white_clover"
+      },
+      {
+        "model": "terraintool:block/white_clover",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/white_clover",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/white_clover",
+        "y": 270
+      }
+    ]
+  }
+}

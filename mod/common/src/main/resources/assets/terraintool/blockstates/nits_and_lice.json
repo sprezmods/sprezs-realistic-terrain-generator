@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/nits_and_lice"
+      },
+      {
+        "model": "terraintool:block/nits_and_lice",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/nits_and_lice",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/nits_and_lice",
+        "y": 270
+      }
+    ]
+  }
+}

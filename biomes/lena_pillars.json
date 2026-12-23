@@ -134,7 +134,55 @@
         "plant": "meadow_grass",
         "share": 0.12
       },
-      { "plant": "sweet_berry_bush", "share": 0.015 }
+      { "plant": "sweet_berry_bush", "share": 0.015 },
+      {
+        "plant": "prickly_wild_rose",
+        "share": 0.02
+      },
+      {
+        "plant": "arctic_dock",
+        "share": 0.002
+      },
+      {
+        "plant": "interrupted_clubmoss",
+        "share": 0.006
+      },
+      {
+        "plant": "fireweed",
+        "share": 0.02
+      },
+      {
+        "plant": "yellow_water_lily",
+        "share": 0.018
+      },
+      {
+        "plant": "yarrow",
+        "share": 0.02
+      },
+      {
+        "plant": "white_clover",
+        "share": 0.02
+      },
+      {
+        "plant": "red_clover",
+        "share": 0.02
+      },
+      {
+        "plant": "perennial_cornflower",
+        "share": 0.006
+      },
+      {
+        "plant": "selfheal",
+        "share": 0.02
+      },
+      {
+        "plant": "chicory",
+        "share": 0.02
+      },
+      {
+        "plant": "red_seeded_dandelion",
+        "share": 0.006
+      }
     ],
     "placement": {
       "coast": 0,

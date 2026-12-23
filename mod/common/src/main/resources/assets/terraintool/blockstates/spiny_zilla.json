@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "terraintool:block/spiny_zilla"
+      },
+      {
+        "model": "terraintool:block/spiny_zilla",
+        "y": 90
+      },
+      {
+        "model": "terraintool:block/spiny_zilla",
+        "y": 180
+      },
+      {
+        "model": "terraintool:block/spiny_zilla",
+        "y": 270
+      }
+    ]
+  }
+}
