@@ -3,6 +3,7 @@ package dev.terraintool.world;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -57,7 +58,7 @@ class ContinentsSettingsTest {
 
 	@Test
 	void aNewWorldSaysWhatNewWorldsHave() {
-		assertJson("{'structures': {'enabled': true, 'rates': {}}, 'rules': {'heights_follow_scale': 1.0, 'coast_spacing': 1.0}, 'generation': 2, 'terrain': 'blocky'}",
+		assertJson("{'structures': {'enabled': true, 'rates': {}}, 'rules': {'heights_follow_scale': 1.0, 'coast_spacing': 1.0}, 'generation': 3, 'terrain': 'blocky'}",
 				ContinentsSettings.forNewWorld("{}"));
 	}
 
@@ -169,7 +170,8 @@ class ContinentsSettingsTest {
 		c.mixed = Optional.of(true);
 		assertJson("{'rules': {'one_continent': 0.0, 'mixed_biomes': 1.0}}", c.apply("{'rules': {'one_continent': 0.0, 'mixed_biomes': 0.0}}"));
 		JsonObject made = JsonParser.parseString(ContinentsSettings.forNewWorld(c.apply("{}"))).getAsJsonObject();
-		assertEquals(2, made.get("generation").getAsInt());
+		// Mixed biomes came with generation 2, and every generation after keeps them.
+		assertTrue(made.get("generation").getAsInt() >= 2, "a new world of mixed biomes has a generation that makes them");
 
 		c.mixed = Optional.of(false);
 		assertJson("{'rules': {'mixed_biomes': 0.0}}", c.apply("{}"));
