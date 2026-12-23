@@ -7,7 +7,7 @@
 //! chunk and its number, so a blob crossing a chunk's edge is the same blob on both sides
 //! whichever chunk is filled first. Blobs replace only the rock vanilla's do (stone and its
 //! varieties, deepslate and tuff): never sand, terracotta, ice, water or air. Emeralds grow only
-//! under mountain biomes and the extra gold only under badlands, as in vanilla.
+//! under mountain biomes and cold bare rock, and the extra gold only under badlands, as in vanilla.
 //!
 //! Worlds from mod 0.26 (generation 1) have more, as real rock has it: copper under volcanic
 //! ground (basalt, andesite, tuff), gold under granite, lapis under limestone, dolomite and
@@ -39,6 +39,7 @@ enum Height {
 #[derive(Clone, Copy, PartialEq)]
 enum Under {
     Any,
+    /// Mountain biomes, and cold bare rock whatever its biome.
     Mountains,
     Badlands,
     /// Basalt, andesite or tuff ground.
@@ -509,14 +510,19 @@ fn under(u: Under, biome: &str, ground: terrain_core::Material) -> bool {
         Under::Granite => ground == M::Granite,
         Under::Limestone => matches!(ground, M::Limestone | M::Dolomite | M::Chalk | M::Downs),
         Under::Lowland => matches!(ground, M::Grass | M::Moor | M::Marsh | M::Mud),
-        Under::Mountains => matches!(
-            biome,
+        Under::Mountains => match biome {
             "minecraft:frozen_peaks"
-                | "minecraft:snowy_slopes"
-                | "minecraft:stony_peaks"
-                | "minecraft:windswept_hills"
-                | "minecraft:windswept_gravelly_hills"
-        ),
+            | "minecraft:snowy_slopes"
+            | "minecraft:stony_peaks"
+            | "minecraft:windswept_hills"
+            | "minecraft:windswept_gravelly_hills" => true,
+            // Cold bare rock, in the biome of the ground round it (`RockBiome::Ground`). In worlds
+            // before generation 3 none of it has these: it is all `stony_peaks`.
+            "minecraft:taiga" | "minecraft:old_growth_spruce_taiga" | "minecraft:snowy_plains" => {
+                matches!(ground, M::Stone | M::Andesite | M::Tuff)
+            }
+            _ => false,
+        },
         Under::Badlands => biome == "minecraft:badlands",
     }
 }
@@ -612,6 +618,28 @@ mod tests {
                 }
             }
         }
+    }
+
+    /// Cold bare rock has emeralds under it whichever biome it has: its own (worlds before
+    /// generation 3), or that of the snow or the ground round it. Forest floor has none.
+    #[test]
+    fn emeralds_lie_under_cold_bare_rock_in_every_generation() {
+        use crate::blocks::{biome_for, RockBiome};
+        use terrain_core::Material as M;
+        for generation in 0..=crate::NEWEST_GENERATION {
+            for above_snowline in [false, true] {
+                let rock = RockBiome::of(generation, above_snowline);
+                for temp in [-8.0, -3.0, 0.0, 4.0] {
+                    for precip in [200.0, 800.0, 1600.0] {
+                        for ground in [M::Stone, M::Andesite, M::Tuff] {
+                            let biome = biome_for(temp, precip, ground, None, false, rock);
+                            assert!(under(Under::Mountains, biome, ground), "{ground:?} in {biome}");
+                        }
+                    }
+                }
+            }
+        }
+        assert!(!under(Under::Mountains, "minecraft:taiga", M::Grass));
     }
 
     /// Every block lies within reach of its rule's heights; emeralds only under mountains,
