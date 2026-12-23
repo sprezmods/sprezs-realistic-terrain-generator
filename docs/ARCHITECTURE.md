@@ -257,9 +257,10 @@ veins. Generation 2 came with 1.0.1: trees without fences in worlds of vanilla b
 (`VanillaTrees::in_generation`), continents of mixed biomes for worlds that ask for them ([Mixed
 biomes](#mixed-biomes)), and the tuner's own tree species for worlds whose definition has them
 (`species`, `SPECIES_GENERATION`); otherwise a world of generation 2 generates as one of generation 1.
-Generation 3 puts bare rock above the snowline (too steep for snow, or standing out of it) in the
-biome of the snow round it, so the weather in game doesn't flip between rain and snow across a peak
-(`Area::above_snowline`, `biome_for`). New worlds get 3. A further change that would alter existing
+Generation 3 puts bare rock in the biome of what is round it: the snow's above the snowline
+(`Area::above_snowline`), the ground's below. Cold rock was `stony_peaks` before, where the game has it
+rain far up a mountain, so the weather flipped between rain and snow wherever rock lay among other
+ground (`RockBiome`, `biome_for`). New worlds get 3. A further change that would alter existing
 worlds needs a new number, and the code that came before has to stay. The newest is `NEWEST_GENERATION` (`mc-export`) and
 `ContinentsSettings.GENERATION`. A world of a newer one, made by a later version, isn't opened. A
 new generation adds its new worlds to `tests/golden/frozen/`.

@@ -250,9 +250,9 @@ const FROZEN: [(&str, &[i64]); 14] = [
     ("gen2-one-biome", &[1907]),
     ("gen2-mixed", &[1907, 42]),
     ("gen2-mixed-one-continent", &[1907]),
-    // A new world of generation 3 that starts on the Himalayas, whose bare rock above the snowline
-    // has the biome of the snow round it. Seed 1 puts more of that rock in the chunks fingerprinted
-    // than 1907 does.
+    // A new world of generation 3 that starts on the Himalayas, whose bare rock has the biome of
+    // the snow round it above the snowline and of the ground round it below. Seed 1 puts more of
+    // the rock above it in the chunks fingerprinted than 1907 does.
     ("gen3-himalayas", &[1907, 1]),
 ];
 

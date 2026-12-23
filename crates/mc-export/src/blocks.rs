@@ -1289,19 +1289,40 @@ pub fn biome_index(name: &str) -> u8 {
         as u8
 }
 
+/// Whose biome bare rock has. The biome decides the weather in game, so rock with one of its own
+/// has rain and snow take turns wherever it lies among other ground.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum RockBiome {
+    /// Its own: `stony_peaks` where it is cold (worlds before generation 3).
+    Own,
+    /// That of the snow round it: above the snowline.
+    Snow,
+    /// That of the ground round it: below the snowline.
+    Ground,
+}
+
+impl RockBiome {
+    /// Whose biome bare rock has in a world of `generation`, above the snowline or below it.
+    pub fn of(generation: u32, above_snowline: bool) -> Self {
+        match (generation, above_snowline) {
+            (0..=2, _) => RockBiome::Own,
+            (_, true) => RockBiome::Snow,
+            (_, false) => RockBiome::Ground,
+        }
+    }
+}
+
 /// Vanilla biome for a column, from its climate and surface. Vanilla biomes drive grass and
 /// foliage colour, water colour, weather and mob spawning in game. `shore`: sand or gravel a
 /// few blocks above the sea is a beach (worlds from mod 0.26: buried treasure lies on beaches).
-/// `above_snowline`: the column is above the snowline (worlds from generation 3). Bare rock there,
-/// too steep for snow or standing out of it, has the biome of the snow round it, so the weather
-/// doesn't change across a peak.
+/// `rock`: whose biome the column has if it is bare rock.
 pub fn biome_for(
     temp_c: f32,
     precip_mm: f32,
     mat: Material,
     water: Option<(f32, bool)>,
     shore: bool,
-    above_snowline: bool,
+    rock: RockBiome,
 ) -> &'static str {
     if let Some((depth, sea)) = water {
         if !sea {
@@ -1328,11 +1349,13 @@ pub fn biome_for(
         return if temp_c < 0.0 { "minecraft:snowy_beach" } else { "minecraft:beach" };
     }
     let bare_rock = matches!(mat, Material::Stone | Material::Andesite | Material::Tuff | Material::Basalt);
-    if mat == Material::Snow || (bare_rock && above_snowline) {
+    if mat == Material::Snow || (bare_rock && rock == RockBiome::Snow) {
         return if temp_c < -6.0 { "minecraft:frozen_peaks" } else { "minecraft:snowy_slopes" };
     }
     match mat {
-        Material::Stone | Material::Andesite | Material::Tuff if temp_c < 6.0 => return "minecraft:stony_peaks",
+        Material::Stone | Material::Andesite | Material::Tuff if temp_c < 6.0 && rock == RockBiome::Own => {
+            return "minecraft:stony_peaks"
+        }
         Material::Sand | Material::RedSand if precip_mm < 300.0 => {
             return if mat == Material::RedSand { "minecraft:badlands" } else { "minecraft:desert" };
         }
@@ -1649,13 +1672,39 @@ mod tests {
         for mat in [Material::Stone, Material::Andesite, Material::Tuff, Material::Basalt] {
             for temp in [0.0, -3.0, -10.0] {
                 assert_eq!(
-                    biome_for(temp, 800.0, mat, None, false, true),
-                    biome_for(temp, 800.0, Material::Snow, None, false, false),
+                    biome_for(temp, 800.0, mat, None, false, RockBiome::Snow),
+                    biome_for(temp, 800.0, Material::Snow, None, false, RockBiome::Snow),
                     "{mat:?} at {temp} °C"
                 );
             }
         }
-        // Below the snowline, and in worlds from before generation 3, it keeps its own.
-        assert_eq!(biome_for(-3.0, 800.0, Material::Stone, None, false, false), "minecraft:stony_peaks");
+    }
+
+    #[test]
+    fn bare_rock_below_the_snowline_has_the_biome_of_the_ground_round_it() {
+        // At every temperature and rainfall, so no rock has weather of its own on a mountainside.
+        for mat in [Material::Stone, Material::Andesite, Material::Tuff, Material::Basalt] {
+            for temp in -12..12 {
+                for precip in [200.0, 800.0, 1600.0] {
+                    let biome = |mat| biome_for(temp as f32, precip, mat, None, false, RockBiome::Ground);
+                    assert_eq!(biome(mat), biome(Material::Grass), "{mat:?} at {temp} °C, {precip} mm");
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn bare_rock_keeps_its_own_biome_in_worlds_before_generation_3() {
+        for generation in 0..=2 {
+            for above_snowline in [false, true] {
+                let rock = RockBiome::of(generation, above_snowline);
+                for mat in [Material::Stone, Material::Andesite, Material::Tuff] {
+                    assert_eq!(biome_for(-3.0, 800.0, mat, None, false, rock), "minecraft:stony_peaks");
+                }
+                assert_eq!(biome_for(-3.0, 800.0, Material::Basalt, None, false, rock), "minecraft:snowy_plains");
+            }
+        }
+        assert_eq!(RockBiome::of(3, true), RockBiome::Snow);
+        assert_eq!(RockBiome::of(3, false), RockBiome::Ground);
     }
 }

@@ -3,9 +3,9 @@
 //! usage: fauna_inventory [seed] [stride]
 use std::collections::BTreeMap;
 
-use mc_export::blocks::{biome_for, material};
+use mc_export::blocks::{biome_for, material, RockBiome};
 use terrain_core::{generate_area_strided, Continent, World, WorldRules, MATERIAL_NAMES};
-use terrain_native::{builtin_recipes, world_seed};
+use terrain_native::{builtin_recipes, world_seed, NEWEST_GENERATION};
 
 fn main() {
     let seed: i64 = std::env::args().nth(1).and_then(|s| s.parse().ok()).unwrap_or(1907);
@@ -42,8 +42,8 @@ fn main() {
             }
             all += 1;
             let mat = material(a.mat[i]);
-            let b =
-                biome_for(temp, precip, mat, wet.then(|| (water - a.top[i], water == sea)), false, a.above_snowline[i]);
+            let rock = RockBiome::of(NEWEST_GENERATION, a.above_snowline[i]);
+            let b = biome_for(temp, precip, mat, wet.then(|| (water - a.top[i], water == sea)), false, rock);
             *biomes.entry(b.trim_start_matches("minecraft:")).or_default() += 1;
             if !wet {
                 land += 1;
