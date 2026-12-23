@@ -1292,7 +1292,17 @@ pub fn biome_index(name: &str) -> u8 {
 /// Vanilla biome for a column, from its climate and surface. Vanilla biomes drive grass and
 /// foliage colour, water colour, weather and mob spawning in game. `shore`: sand or gravel a
 /// few blocks above the sea is a beach (worlds from mod 0.26: buried treasure lies on beaches).
-pub fn biome_for(temp_c: f32, precip_mm: f32, mat: Material, water: Option<(f32, bool)>, shore: bool) -> &'static str {
+/// `above_snowline`: the column is above the snowline (worlds from generation 3). Bare rock there,
+/// too steep for snow or standing out of it, has the biome of the snow round it, so the weather
+/// doesn't change across a peak.
+pub fn biome_for(
+    temp_c: f32,
+    precip_mm: f32,
+    mat: Material,
+    water: Option<(f32, bool)>,
+    shore: bool,
+    above_snowline: bool,
+) -> &'static str {
     if let Some((depth, sea)) = water {
         if !sea {
             return if temp_c < 0.0 { "minecraft:frozen_river" } else { "minecraft:river" };
@@ -1317,8 +1327,11 @@ pub fn biome_for(temp_c: f32, precip_mm: f32, mat: Material, water: Option<(f32,
     if shore && matches!(mat, Material::Sand | Material::Gravel) {
         return if temp_c < 0.0 { "minecraft:snowy_beach" } else { "minecraft:beach" };
     }
+    let bare_rock = matches!(mat, Material::Stone | Material::Andesite | Material::Tuff | Material::Basalt);
+    if mat == Material::Snow || (bare_rock && above_snowline) {
+        return if temp_c < -6.0 { "minecraft:frozen_peaks" } else { "minecraft:snowy_slopes" };
+    }
     match mat {
-        Material::Snow => return if temp_c < -6.0 { "minecraft:frozen_peaks" } else { "minecraft:snowy_slopes" },
         Material::Stone | Material::Andesite | Material::Tuff if temp_c < 6.0 => return "minecraft:stony_peaks",
         Material::Sand | Material::RedSand if precip_mm < 300.0 => {
             return if mat == Material::RedSand { "minecraft:badlands" } else { "minecraft:desert" };
@@ -1625,5 +1638,24 @@ mod tests {
         // The poplars keep their autumn colours: 26.3 has them.
         assert_eq!(VANILLA_LEAVES[vanilla_leaf("red_poplar")], "red_poplar");
         assert_eq!(VANILLA_WOODS[VANILLA_WOOD_OF[WOODS.iter().position(|w| *w == "poplar").unwrap()]], "poplar");
+    }
+
+    #[test]
+    fn bare_rock_above_the_snowline_has_the_biome_of_the_snow_round_it() {
+        // Above the snowline, faces too steep to hold snow and rock standing out of it are bare
+        // among the snow. Their biome decides the weather in game, so if it isn't the snow's, rain
+        // and snow take turns across a peak. The snowline can be warmer than -2 °C, where other
+        // cold ground turns snowy.
+        for mat in [Material::Stone, Material::Andesite, Material::Tuff, Material::Basalt] {
+            for temp in [0.0, -3.0, -10.0] {
+                assert_eq!(
+                    biome_for(temp, 800.0, mat, None, false, true),
+                    biome_for(temp, 800.0, Material::Snow, None, false, false),
+                    "{mat:?} at {temp} °C"
+                );
+            }
+        }
+        // Below the snowline, and in worlds from before generation 3, it keeps its own.
+        assert_eq!(biome_for(-3.0, 800.0, Material::Stone, None, false, false), "minecraft:stony_peaks");
     }
 }
