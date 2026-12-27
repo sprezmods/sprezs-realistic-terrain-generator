@@ -269,7 +269,7 @@ public class ContinentsChunkGenerator extends ChunkGenerator {
 			Profile.CHUNKS.incrementAndGet();
 		}
 		if (w.vanilla.any() && w.vanilla.fit()) {
-			adaptToStructures(w, chunk, structures, w.vanilla.smooth());
+			adaptToStructures(w, chunk, structures, w.vanilla.smooth(), w.vanilla.generation());
 		}
 		Heightmap.primeHeightmaps(chunk, HEIGHTMAPS);
 		return CompletableFuture.completedFuture(chunk);
@@ -293,7 +293,7 @@ public class ContinentsChunkGenerator extends ChunkGenerator {
 	 * layers. (The top isn't made a whole block under every piece's box, streets included: that
 	 * turns a village's smooth ground into steps.)
 	 */
-	private static void adaptToStructures(TerrainWorld w, ChunkAccess chunk, StructureManager structures, boolean smooth) {
+	private static void adaptToStructures(TerrainWorld w, ChunkAccess chunk, StructureManager structures, boolean smooth, int generation) {
 		Beardifier beard = Beardifier.forStructuresInChunk(structures, chunk.getPos());
 		if (beard == Beardifier.EMPTY) {
 			return;
@@ -323,6 +323,11 @@ public class ContinentsChunkGenerator extends ChunkGenerator {
 			for (int lx = 0; lx < 16; lx++) {
 				int x = x0 + lx, z = z0 + lz;
 				int ground = w.ground(x, z, false), surface = w.ground(x, z, true);
+				if (generation >= 3 && surface <= ground) {
+					// No water stands on this column, so what is cut out of it is left dry (its surface is
+					// its ground, which every cut block is under). Before generation 3 it was flooded.
+					surface = Integer.MIN_VALUE;
+				}
 				BlockState top = chunk.getBlockState(at.set(x, ground - 1, z));
 				// What fills: the first whole block under the top (snow for ice: a glacier's or the sea
 				// ice's), and over it the top itself if it is whole (turf, snow).
