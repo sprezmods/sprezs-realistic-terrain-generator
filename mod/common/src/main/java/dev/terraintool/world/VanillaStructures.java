@@ -28,10 +28,12 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
  * before, they stand on the ground as it is. In worlds made after 0.27.0 ({@code fit_smooth}) the
  * ground that easing raised or cut is topped with the column's own smooth layer, and filled right
  * up to the floors of villages' and outposts' houses (see ContinentsChunkGenerator.adaptToStructures).
+ * {@code generation} is the world's own ({@link ContinentsSettings#GENERATION}), 0 where its definition
+ * doesn't say: how the ground is fitted has changed with it.
  */
-public record VanillaStructures(String mode, Map<String, Double> rates, boolean fit, boolean smooth) {
+public record VanillaStructures(String mode, Map<String, Double> rates, boolean fit, boolean smooth, int generation) {
 	/** None of vanilla's structures: what a definition that doesn't say (or can't be read) comes to. */
-	public static final VanillaStructures OFF = new VanillaStructures("off", Map.of(), false, false);
+	public static final VanillaStructures OFF = new VanillaStructures("off", Map.of(), false, false, 0);
 
 	/** The sets the world creation screen offers, with what they are (others, a mod's, are listed by id). */
 	public static final List<String[]> KNOWN = List.of(
@@ -69,7 +71,8 @@ public record VanillaStructures(String mode, Map<String, Double> rates, boolean 
 				}
 			}
 			return new VanillaStructures(mode, Map.copyOf(rates), v.get("fit") != null && v.get("fit").getAsBoolean(),
-					v.get("fit_smooth") != null && v.get("fit_smooth").getAsBoolean());
+					v.get("fit_smooth") != null && v.get("fit_smooth").getAsBoolean(),
+					def.get("generation") != null ? def.get("generation").getAsInt() : 0);
 		} catch (RuntimeException e) {
 			return OFF;
 		}

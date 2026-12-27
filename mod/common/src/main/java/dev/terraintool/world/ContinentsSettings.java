@@ -54,7 +54,8 @@ public record ContinentsSettings(Optional<Double> continentScale, Optional<Doubl
 	 * springs, the deep dark's sculk; 2 since 1.0.1: Vanilla Only's trees without fences,
 	 * continents of mixed biomes for worlds that ask for them, and the tuner's own tree species
 	 * where its definition has them; 3: bare rock in the biome of the snow or the ground round it,
-	 * so the weather doesn't change across a mountain). A world of a newer one was made by a
+	 * so the weather doesn't change across a mountain,
+	 * and plants kept over structures buried under them). A world of a newer one was made by a
 	 * later version and isn't opened ({@link KeptDefinition}). The generator's own is
 	 * {@code NEWEST_GENERATION} in crates/mc-export, which GeneratorTest checks this against.
 	 */
